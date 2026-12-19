@@ -6,9 +6,9 @@ A professional-grade, always-on stock market analysis platform integrating four 
 
 ## 🚀 Live Demo
 
-**[View Live Dashboard](https://stock-market-dashboard-909492874362.us-central1.run.app)**
+**[View Live Dashboard](https://stock-market-dashboard-peach.vercel.app)**
 
-> Deployed on **Google Cloud Run** — always on, no cold starts, auto-redeploys on every GitHub push.
+> Deployed on **Vercel** as a Docker container, auto-redeploys on every GitHub push. The first visit after a quiet period can take a few seconds while the container starts.
 
 ---
 
@@ -38,7 +38,7 @@ A professional-grade, always-on stock market analysis platform integrating four 
 - **Fama-French 4-factor model** using real ETF proxies (SPY, IWM, IVE/IVW, MTUM)
 - **12-1 momentum strategy** with long/short backtest, Sharpe ratio and drawdown analysis
 - **Proprietary risk scoring** — multi-factor model: Volatility (30%), Momentum (25%), Liquidity (20%), Technical (15%), Drawdown (10%)
-- **Always-on deployment** on Google Cloud Run — no sleeping, no cold starts
+- **Containerized deployment** on Vercel (Docker), redeployed automatically from GitHub
 
 ---
 
@@ -51,8 +51,8 @@ A professional-grade, always-on stock market analysis platform integrating four 
 | Data | yfinance (Yahoo Finance) |
 | Charts | Plotly |
 | Numerics | Pandas, NumPy, SciPy |
-| Deployment | Google Cloud Run + Docker |
-| CI/CD | GitHub → Cloud Build (auto-deploy on push) |
+| Deployment | Vercel Container Runtime + Docker |
+| CI/CD | GitHub → Vercel (auto-deploy on push) |
 
 ---
 
@@ -97,9 +97,9 @@ yfinance>=0.2.18
 
 ---
 
-## 🐳 Docker / GCP Deployment
+## 🐳 Docker / Vercel Deployment
 
-The app is containerised with Docker and deployed on Google Cloud Run.
+The app is containerised with Docker and deployed on Vercel's Container Runtime.
 
 ```bash
 # Build the container
@@ -109,7 +109,7 @@ docker build -t stock-dashboard .
 docker run -p 8080:8080 stock-dashboard
 ```
 
-The `Dockerfile` configures Streamlit to run headlessly on port 8080 — the standard for Cloud Run. Every push to the `main` branch triggers an automatic rebuild and redeploy via Cloud Build.
+`Dockerfile` runs Streamlit headlessly on port 8080 for local use. Vercel builds `Dockerfile.vercel` instead, which listens on `$PORT` (default 80) and includes the `.streamlit/` theme. Every push to `main` triggers an automatic rebuild and redeploy on Vercel.
 
 ---
 
@@ -119,7 +119,8 @@ The `Dockerfile` configures Streamlit to run headlessly on port 8080 — the sta
 stock-market-dashboard/
 ├── dashboard.py        # Main application — all 9 tabs, ~1,950 lines
 ├── requirements.txt    # Python dependencies
-├── Dockerfile          # Container config for GCP Cloud Run
+├── Dockerfile          # Container config for local Docker runs
+├── Dockerfile.vercel   # Container config used by Vercel
 └── README.md
 ```
 
@@ -142,4 +143,4 @@ MS in Business Analytics — UMass Amherst
 
 ---
 
-*Deployed on Google Cloud Run | Auto-deploys from GitHub | Last updated June 2026*
+*Deployed on Vercel | Auto-deploys from GitHub | Last updated December 2026*

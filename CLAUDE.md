@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A single-file Streamlit dashboard (`dashboard.py`) for quantitative stock market analysis. It integrates four standalone quant projects (Black-Scholes options pricer, Monte Carlo, Fama-French factor model, VaR/ES calculator) into one app with 9 tabs: Overview, Risk Analysis, Technical, Forecast, Performance, Portfolio, VaR & Stress Test, Options Pricer, Factor Model.
 
-Live deployment: Google Cloud Run, auto-deployed via Cloud Build on every push to `main` (no Dockerfile/cloudbuild config is currently checked into this repo, despite the README describing that pipeline — treat deployment config as external/managed elsewhere).
+Live deployment: Vercel Container Runtime, auto-deployed on every push to `main`. Vercel builds `Dockerfile.vercel` (Streamlit on `$PORT`, default 80); `Dockerfile` is kept for local Docker runs on port 8080.
 
 ## Commands
 
