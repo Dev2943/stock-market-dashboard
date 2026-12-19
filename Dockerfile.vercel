@@ -1,0 +1,25 @@
+# Vercel Container Runtime (https://vercel.com/docs/functions/runtimes/container)
+# Vercel builds this file instead of the Cloud Run Dockerfile.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY dashboard.py latency_engine.py engine_session.json ./
+COPY .streamlit ./.streamlit
+
+# Vercel sends traffic to port 80 unless a PORT environment variable is set.
+EXPOSE 80
+CMD exec streamlit run dashboard.py \
+    --server.port="${PORT:-80}" \
+    --server.address=0.0.0.0 \
+    --server.headless=true \
+    --server.enableCORS=false \
+    --server.enableXsrfProtection=false \
+    --browser.gatherUsageStats=false
